@@ -70,10 +70,16 @@ class SnakeGame:
         self.snake.pop()
 
     def check_collisions(self):
-        # TODO [Участник 3]: проверить выход головы self.snake[0] за границы [0, WIDTH) / [0, HEIGHT)
-        # или попадание головы в остальные сегменты self.snake[1:].
-        # При столкновении установить self.game_over = True
-        pass
+        head_x, head_y = self.snake[0]
+        hit_wall = (
+            head_x < 0
+            or head_x >= WIDTH
+            or head_y < 0
+            or head_y >= HEIGHT
+        )
+        hit_self = (head_x, head_y) in self.snake[1:]
+        if hit_wall or hit_self:
+            self.game_over = True
 
     def draw(self):
         self.canvas.delete("all")
