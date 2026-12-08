@@ -64,10 +64,12 @@ class SnakeGame:
         new_head = (head_x + dx, head_y + dy)
         self.snake.insert(0, new_head)
 
-        # TODO [Участник 2]: если голова попала в self.food — увеличить self.score,
-        # обновить self.score_label и вызвать self.spawn_food() (хвост при этом не удалять).
-        # Иначе — удалить последний элемент: self.snake.pop()
-        self.snake.pop()
+	if self.food and new_head == self.food:
+            self.score += 1
+            self.score_label.config(text=f"Счёт: {self.score}")
+            self.spawn_food()
+        else:
+            self.snake.pop()
 
     def check_collisions(self):
         head_x, head_y = self.snake[0]
@@ -96,3 +98,4 @@ class SnakeGame:
             fx, fy = self.food
             self.canvas.create_oval(
                 fx, fy, fx + CELL_SIZE, fy + CELL_SIZE, fill="red", outline="black"
+
