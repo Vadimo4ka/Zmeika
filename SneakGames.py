@@ -99,3 +99,49 @@ class SnakeGame:
             self.canvas.create_oval(
                 fx, fy, fx + CELL_SIZE, fy + CELL_SIZE, fill="red", outline="black"
 
+    # Запрет разворота на 180 градусов
+    def change_direction(self, new_dir: str):
+        opposite = {
+            "Up": "Down",
+            "Down": "Up",
+            "Left": "Right",
+            "Right": "Left",
+        }
+        if opposite.get(new_dir) != self.direction:
+            self.direction = new_dir
+
+    # Перезапуск игры
+    def restart_game(self):
+        self.score = 0
+        self.score_label.config(text=f"Счёт: {self.score}")
+        self.game_over = False
+        self.direction = "Right"
+        self.snake = [
+            (100, 100),
+            (80, 100),
+            (60, 100),
+        ]
+        self.food = None
+        self.spawn_food()
+
+    # Управление змейкой
+    def on_key_press(self, event: tk.Event):
+        key = event.keysym
+        key_map = {
+            "Up": "Up",
+            "w": "Up",
+            "W": "Up",
+            "Down": "Down",
+            "s": "Down",
+            "S": "Down",
+            "Left": "Left",
+            "a": "Left",
+            "A": "Left",
+            "Right": "Right",
+            "d": "Right",
+            "D": "Right",
+        }
+        if key in key_map:
+            self.change_direction(key_map[key])
+        elif key in ("r", "R") and self.game_over:
+            self.restart_game()
