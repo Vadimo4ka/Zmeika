@@ -34,11 +34,18 @@ class SnakeGame:
         self.root.bind("<KeyPress>", self.on_key_press)
         self.update()
 
-    def spawn_food(self):
-        # TODO [Участник 1]: выбрать случайную клетку, кратную CELL_SIZE,
-        # которая не занята змейкой, и записать её в self.food = (x, y)
-        if self.food is None:
-            self.food = (300, 200)
+    def spawn_food(self): # генерация еды
+        free_cells = [
+            (x, y)
+            for x in range(0, WIDTH, CELL_SIZE)
+            for y in range(0, HEIGHT, CELL_SIZE)
+            if (x, y) not in self.snake
+        ]
+        if free_cells:
+            self.food = random.choice(free_cells)
+        else:
+            self.game_over = True
+
 
     def change_direction(self, new_dir: str):
         # TODO [Участник 4]: обновить self.direction, запретив разворот на 180 градусов
